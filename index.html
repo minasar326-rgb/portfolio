@@ -702,6 +702,15 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
     h1.hero-title .grad{filter:none}
   }
 
+
+  /* ---------- red punch accents ---------- */
+  .sec-title{position:relative}
+  .sec-title::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:16px;
+    background:linear-gradient(90deg,var(--gold),var(--red));opacity:.9}
+  html[dir="rtl"] .sec-title::after{margin-inline-start:auto}
+  .card-top span:last-child{color:var(--red-2)}
+  @media (prefers-reduced-motion:reduce){.sec-title::after{opacity:.85}}
+
 </style>
 
 </head>
@@ -1735,16 +1744,17 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
         var el=x.target; cio.unobserve(el);
         var raw=el.textContent.trim(), m=raw.match(/\d+/);
         if(!m) return;
-        var target=parseInt(m[0],10), suffix=raw.replace(/[\d,]/g,''), t0=null;
+        var target=parseInt(m[0],10), suffix=raw.replace(/[\d,]/g,''), t0=null, done=false;
         var step=function(ts){
+          if(done) return;
           if(!t0) t0=ts;
           var p=Math.min(1,(ts-t0)/1100), e=1-Math.pow(1-p,3);
           el.textContent=Math.round(target*e)+suffix;
-          if(p<1) requestAnimationFrame(step);
+          if(p<1) requestAnimationFrame(step); else { done=true; el.textContent=raw; }
         };
         el.textContent='0'+suffix;
         requestAnimationFrame(step);
-        setTimeout(function(){ el.textContent=raw; }, 1250);
+        setTimeout(function(){ done=true; el.textContent=raw; }, 1250);
       });
     }, {threshold:.6});
     stats.forEach(function(s){ cio.observe(s); });
