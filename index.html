@@ -1737,27 +1737,22 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
 
   /* ---------- animated counters ---------- */
   var stats = [].slice.call(document.querySelectorAll('.stat b'));
-  if('IntersectionObserver' in window && !reduce){
-    var cio = new IntersectionObserver(function(en){
-      en.forEach(function(x){
-        if(!x.isIntersecting) return;
-        var el=x.target; cio.unobserve(el);
-        var raw=el.textContent.trim(), m=raw.match(/\d+/);
-        if(!m) return;
-        var target=parseInt(m[0],10), suffix=raw.replace(/[\d,]/g,''), t0=null, done=false;
-        var step=function(ts){
-          if(done) return;
-          if(!t0) t0=ts;
-          var p=Math.min(1,(ts-t0)/1100), e=1-Math.pow(1-p,3);
-          el.textContent=Math.round(target*e)+suffix;
-          if(p<1) requestAnimationFrame(step); else { done=true; el.textContent=raw; }
-        };
-        el.textContent='0'+suffix;
-        requestAnimationFrame(step);
-        setTimeout(function(){ done=true; el.textContent=raw; }, 1250);
-      });
-    }, {threshold:.6});
-    stats.forEach(function(s){ cio.observe(s); });
+  if(!reduce){
+    stats.forEach(function(el,i){
+      var raw=el.textContent.trim(), m=raw.match(/\d+/);
+      if(!m) return;
+      var target=parseInt(m[0],10), suffix=raw.replace(/[\d,]/g,''), t0=null, done=false;
+      var step=function(ts){
+        if(done) return;
+        if(!t0) t0=ts;
+        var p=Math.min(1,(ts-t0)/1100), e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e)+suffix;
+        if(p<1) requestAnimationFrame(step); else { done=true; el.textContent=raw; }
+      };
+      el.textContent='0'+suffix;
+      requestAnimationFrame(step);
+      setTimeout(function(){ done=true; el.textContent=raw; }, 1200+i*90);
+    });
   }
 
   /* ---------- toast ---------- */
