@@ -1722,6 +1722,7 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
         };
         el.textContent='0'+suffix;
         requestAnimationFrame(step);
+        setTimeout(function(){ el.textContent=raw; }, 1250);
       });
     }, {threshold:.6});
     stats.forEach(function(s){ cio.observe(s); });
