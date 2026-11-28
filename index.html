@@ -661,6 +661,25 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
     .rv .sec-title,.rv.in .sec-title{clip-path:none;transition:none}
   }
 
+
+  /* ---------- floating screenshot deck (hero) ---------- */
+  .deck{position:absolute;inset-inline-end:max(1.5vw,16px);bottom:15vh;width:min(22vw,290px);z-index:2;
+    pointer-events:none;transform-style:preserve-3d;will-change:transform,opacity;display:none}
+  @media (min-width:1100px){.deck{display:block}}
+  .deck img{position:absolute;top:0;left:0;width:100%;height:auto;border-radius:15px;
+    border:1px solid rgba(255,255,255,.18);background:#0a0d11;
+    box-shadow:0 34px 70px rgba(0,0,0,.62)}
+  .deck img:nth-child(1){transform:translate3d(-16%,-9%,-110px) rotate(-8deg);opacity:.7}
+  .deck img:nth-child(2){transform:translate3d(0,0,-18px) rotate(-1deg)}
+  .deck img:nth-child(3){transform:translate3d(15%,10%,-70px) rotate(7deg);opacity:.82}
+  /* card screenshots wipe open as the grid settles */
+  .card .shot{clip-path:inset(0 0 100% 0);transition:clip-path 1.05s cubic-bezier(.16,1,.3,1)}
+  .card.in .shot{clip-path:inset(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){
+    .deck{display:none}
+    .card .shot,.card.in .shot{clip-path:none;transition:none}
+  }
+
 </style>
 
 </head>
@@ -721,6 +740,11 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="orb a" aria-hidden="true"></div>
     <div class="orb b" aria-hidden="true"></div>
+    <div class="deck" aria-hidden="true">
+      <img src="zaker-1.webp" alt="" loading="lazy" />
+      <img src="my-mouny-1.webp" alt="" loading="lazy" />
+      <img src="mr-mickel-1.webp" alt="" loading="lazy" />
+    </div>
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow"><span class="dot"></span><span data-en="Front-end developer · Egypt" data-ar="مطوّر واجهات أمامية · مصر">Front-end developer · Egypt</span></span>
@@ -1098,6 +1122,7 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
   var scrim = document.getElementById('scrim');
   var cardsWrap = document.querySelector('.cards');
   var cardEls = cardsWrap ? [].slice.call(cardsWrap.children) : [];
+  var deck = document.querySelector('.deck');
   var LBL = [{en:'Home',ar:'البداية'},{en:'Work',ar:'الأعمال'},{en:'About',ar:'عني'},{en:'Contact',ar:'تواصل'}];
   var ZOOM = [1.00, 1.16, 0.96, 1.30];
   var TINT = [[47,227,160],[124,108,255],[47,227,160],[247,201,72]];
@@ -1324,6 +1349,11 @@ html[dir="rtl"] .chapter{inset-inline-start:auto;inset-inline-end:-.35em}
 
     if(scrim) scrim.style.opacity = (0.42 + pageP*0.40).toFixed(2);
 
+    if(deck){
+      var dh = Math.min(1, sy/Math.max(1, H*0.8));
+      deck.style.transform = 'rotateX(' + (-my*7).toFixed(2) + 'deg) rotateY(' + (mx*11 + Math.sin(t*0.45)*3.5).toFixed(2) + 'deg)';
+      deck.style.opacity = (1 - dh*1.15).toFixed(3);
+    }
     if(heroCopy){
       var hp = Math.min(1, sy/Math.max(1, H*0.95));
       heroCopy.style.transform = 'translate3d(0,' + (sy*0.14).toFixed(1) + 'px,0)';
